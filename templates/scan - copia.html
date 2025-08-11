@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Escaneo de QR</title>
+</head>
+<body>
+    <h1>Escaneo de Código QR</h1>
+    <div id="reader" style="width:300px;"></div>
+    <div id="resultado" style="margin-top:20px; font-weight:bold;"></div>
+
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script>
+        function onScanSuccess(decodedText, decodedResult) {
+            // Detenemos el escaneo para procesar el resultado
+            html5QrcodeScanner.clear().then(_ => {
+                // Enviamos el texto escaneado al backend para validar
+                fetch('/validar', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: 'codigo=' + encodeURIComponent(decodedText)
+                })
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('resultado').innerText = data;
+                })
+                .catch(err => {
+                    document.getElementById('resultado').innerText = 'Error: ' + err;
+                });
+            }).catch(err => {
+                console.error('Error al limpiar escáner', err);
+            });
+        }
+
+        function onScanFailure(error) {
+            // No hacemos nada si falla un escaneo puntual
+        }
+
+        let html5QrcodeScanner = new Html5Qrcode("reader");
+        html5QrcodeScanner.start(
+            { facingMode: "environment" }, // Cámara trasera
+            {
+                fps: 10,
+                qrbox: 250
+            },
+            onScanSuccess,
+            onScanFailure
+        ).catch(err => {
+            console.error('Error al iniciar escáner', err);
+        });
+    </script>
+</body>
+</html>

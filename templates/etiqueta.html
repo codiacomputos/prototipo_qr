@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Etiqueta - Evento 2025</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    @page { size: 30mm 20mm; margin: 0; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+    }
+    .etiqueta {
+      width: 30mm;
+      height: 20mm;
+      display: flex;
+      align-items: center;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .qr-img {
+      width: 18mm;
+      height: 18mm;
+    }
+    .datos {
+      font-size: 8pt;
+      padding-left: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      word-break: break-word;
+      max-width: calc(30mm - 18mm - 6px);
+    }
+  </style>
+</head>
+<body>
+  <div class="etiqueta">
+    <img src="{{ url_for('static', filename='qrcodes/' + qr) }}" alt="QR Código {{ codigo }}" class="qr-img" />
+    <div class="datos">
+      <strong>{{ nombre }}</strong>
+      <span>Fiesta Día del Ingeniero 2025</span>
+    </div>
+  </div>
+
+  <script>
+    window.onload = function () {
+      window.print();
+    };
+  </script>
+</body>
+</html>
+

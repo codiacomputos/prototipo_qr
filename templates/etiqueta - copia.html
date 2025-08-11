@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Etiqueta</title>
+    <style>
+        @page { size: 30mm 20mm; margin: 0; }
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .etiqueta { width: 30mm; height: 20mm; display: flex; align-items: center; }
+        img { width: 18mm; height: 18mm; }
+        .datos { font-size: 8pt; padding-left: 2mm; }
+    </style>
+</head>
+<body>
+    <div class="etiqueta">
+        <img src="{{ url_for('static', filename='qrcodes/' + qr) }}">
+        <div class="datos">
+            <strong>{{ nombre }}</strong><br>
+            Evento 2025
+        </div>
+    </div>
+    <script>
+        window.print();
+    </script>
+</body>
+</html>
